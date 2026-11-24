@@ -1,0 +1,4 @@
+import { Clock3, Sprout, ScanLine, Droplets } from "lucide-react";
+import PageHeader from "../components/common/PageHeader";
+const rows=[["Crop recommendation","Wheat suggested for North Field","Today, 10:42 AM",Sprout],["Disease scan","Tomato leaf image uploaded","Nov 18, 2:30 PM",ScanLine],["Irrigation guidance","Moisture check reminder","Nov 17, 5:15 PM",Droplets]];
+export default function History(){return <><PageHeader title="Activity history" description="A timeline of your recent farm actions and AI insights."/><section className="panel history-panel"><div className="panel-heading"><div><span className="eyebrow">RECENT RECORDS</span><h3>All activity</h3></div><Clock3 className="muted-icon"/></div>{rows.map(([title,desc,time,Icon])=><div className="history-row" key={title}><span className="activity-icon"><Icon size={18}/></span><div><b>{title}</b><small>{desc}</small></div><time>{time}</time></div>)}</section></>;}
