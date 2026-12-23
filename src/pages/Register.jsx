@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/common/Logo";
 import { useAuth } from "../context/AuthContext";
+import { getAuthErrorMessage } from "../services/auth.service";
 import toast from "react-hot-toast";
 
 export default function Register() {
@@ -47,10 +48,10 @@ if (result?.verificationRequired) {
       toast.success("Account created successfully! Welcome to AgriMind.");
       nav("/", { replace: true });
     } catch (error) {
-      const message =
-        error.response?.data?.message ||
-        error.message ||
-        "Registration failed. Please try again.";
+      const message = getAuthErrorMessage(
+        error,
+        "Registration failed. Please try again."
+      );
 
       toast.error(message);
     } finally {

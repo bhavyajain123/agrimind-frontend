@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/common/Logo";
 import { useAuth } from "../context/AuthContext";
+import { getAuthErrorMessage, resetPassword } from "../services/auth.service";
 import toast from "react-hot-toast";
 
 export default function Login() {
@@ -31,12 +32,33 @@ await login({
       toast.success("Login successful! Welcome to AgriMind.");
       nav("/", { replace: true });
     } catch (error) {
-      const message =
-        error.response?.data?.message ||
-        error.message ||
-        "Login failed. Please check your credentials.";
+      const message = getAuthErrorMessage(
+        error,
+        "Login failed. Please check your credentials."
+      );
 
       toast.error(message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const forgotPassword = async () => {
+    if (isSubmitting) return;
+
+    if (!email.trim()) {
+      toast.error("Enter your email address first.");
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+      await resetPassword(email);
+      toast.success(
+        "If this email has an account, a reset link is on its way. Check Spam too."
+      );
+    } catch (error) {
+      toast.error(getAuthErrorMessage(error, "Could not send the reset email."));
     } finally {
       setIsSubmitting(false);
     }
@@ -114,6 +136,25 @@ await login({
         >
           {isSubmitting ? "Signing in..." : "Sign in"}
         </button>
+
+        <div className="auth-switch">
+          <button
+            type="button"
+            onClick={forgotPassword}
+            disabled={isSubmitting}
+            style={{
+              border: 0,
+              padding: 0,
+              background: "none",
+              color: "inherit",
+              font: "inherit",
+              textDecoration: "underline",
+              cursor: "pointer",
+            }}
+          >
+            Forgot password?
+          </button>
+        </div>
 
         <div className="auth-switch">
           New to AgriMind? <Link to="/register">Create an account</Link>
