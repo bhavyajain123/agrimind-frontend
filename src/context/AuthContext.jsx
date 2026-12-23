@@ -90,7 +90,8 @@ export function AuthProvider({ children }) {
           if (mounted) setUser(currentUser);
         }
       } catch (error) {
-        await logoutUser();
+        // Keep the session when the server is only asleep or unreachable.
+        if ([401, 403].includes(error.response?.status)) await logoutUser();
 
         if (mounted) setUser(null);
       } finally {
