@@ -1,5 +1,7 @@
 
-import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { getAllFarms } from "../../services/farm.service";
 import {
   LayoutDashboard,
   Sprout,
@@ -55,6 +57,25 @@ const groups = [
 ];
 
 export default function Sidebar({ open, onClose }) {
+  const { pathname } = useLocation();
+  const [farm, setFarm] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    getAllFarms()
+      .then((farms) => active && setFarm(farms?.[0] || null))
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+
+  const place = [farm?.location?.district, farm?.location?.state]
+    .filter(Boolean)
+    .join(", ");
+
   return (
     <>
       <div
@@ -73,14 +94,14 @@ export default function Sidebar({ open, onClose }) {
           </button>
         </div>
 
-        <div className="farm-switcher">
+        <NavLink to="/farms" className="farm-switcher" onClick={onClose}>
           <span className="farm-avatar">🌱</span>
           <span>
-            <b>Green Valley Farm</b>
-            <small>Uttar Pradesh, India</small>
+            <b>{farm?.farmName || "Add your first farm"}</b>
+            <small>{farm ? place || "Location not added" : "Needed for crops and weather"}</small>
           </span>
           <span className="switch-caret">⌄</span>
-        </div>
+        </NavLink>
 
         <nav>
           {groups.map((group) => (
