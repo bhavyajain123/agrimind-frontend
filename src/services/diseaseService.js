@@ -10,6 +10,7 @@ export const detectDisease = async (file) => {
       headers: {
         "Content-Type": undefined,
       },
+      timeout: 120000,
     }
   );
 

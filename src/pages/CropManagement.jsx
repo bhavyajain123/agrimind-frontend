@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Plus,
   Sprout,
@@ -293,6 +294,9 @@ export default function CropManagement() {
       ) : farms.length === 0 ? (
         <div className="panel" style={{ padding: 24 }}>
           <p>No active farms found. Please add a farm first.</p>
+          <Link to="/farms" className="btn btn-primary" style={{ marginTop: 14 }}>
+            <Plus size={17} /> Add farm
+          </Link>
         </div>
       ) : (
         <>
